@@ -1,0 +1,46 @@
+# === Go (Backend) ===
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+poker-api
+poker-backend
+vendor/
+*.test
+*.out
+go.work
+
+# === Flutter/Dart (Frontend) ===
+frontend/.dart_tool/
+frontend/.packages
+frontend/build/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+
+# === IDE / Editor ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# === OS ===
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# === Environment / Secrets ===
+.env
+.env.local
+.env.*.local
+*.pem
+
+# === Logs ===
+*.log
+logs/
+
+# === Misc ===
+*.bak
+*.tmp
+.cache/
