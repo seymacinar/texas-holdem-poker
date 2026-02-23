@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import '../api/poker_api.dart';
 import 'evaluate_screen.dart';
 import 'compare_screen.dart';
@@ -18,7 +17,11 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-    api = PokerApi(baseUrl: 'http://localhost:8081');
+    // localhost/127.0.0.1 = local dev, backend on 8081
+    // GKE / other hosts = use /api (nginx proxies to backend)
+    final host = Uri.base.host;
+    final isLocal = host == 'localhost' || host == '127.0.0.1';
+    api = PokerApi(baseUrl: isLocal ? 'http://localhost:8081' : '');
   }
 
   @override

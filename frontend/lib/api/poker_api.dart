@@ -8,14 +8,13 @@ class PokerApi {
 
   final String baseUrl;
 
-  String get _host {
+  String get _base {
     if (baseUrl.isEmpty) {
-      return ''; // Same origin; backend at /api when behind Ingress
+      // Same origin; use full URL so relative path works in web
+      return Uri.base.origin + '/api';
     }
     return baseUrl.replaceFirst(RegExp(r'/$'), '');
   }
-
-  String get _base => baseUrl.isEmpty ? '/api' : _host;
 
   Future<EvaluateResponse> evaluate(EvaluateRequest req) async {
     final resp = await http.post(

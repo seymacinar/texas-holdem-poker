@@ -17,7 +17,7 @@ spec:
       containers:
         - name: poker-backend
           image: gcr.io/texas-holdem-poker-488321/poker-backend:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 8080
           env:
