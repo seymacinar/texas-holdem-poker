@@ -99,22 +99,6 @@ func TestEvaluateBestHand_TwoPair(t *testing.T) {
 		t.Errorf("expected Two Pair, got %s", HandRankName(best.Rank))
 	}
 }
-	// Cards: A,A,7,4,3,2,9 - best should be pair of Aces, not straight
-	indices := choose5From7()
-	for _, idx := range indices {
-		five := make([]Card, 5)
-		for j, k := range idx {
-			five[j] = cards[k]
-		}
-		h := evaluate5(five)
-		if h.Rank == StraightRank {
-			var names []string
-			for _, c := range five {
-				names = append(names, c.String())
-			}
-			t.Logf("Found straight from: %v", names)
-		}
-	}
 
 func TestEvaluateBestHand_Pair(t *testing.T) {
 	cards, _ := ParseCards([]string{"HA", "SA", "D7", "C4", "H3", "S2", "C9"})
@@ -153,23 +137,6 @@ func TestChoose5From7(t *testing.T) {
 	}
 	if !found {
 		t.Error("combination [0,1,2,3,4] not found")
-func TestEvaluateBestHand_DebugCombos(t *testing.T) {
-	cards, _ := ParseCards([]string{"HT", "HJ", "HQ", "HK", "HA", "S2", "C3"})
-	indices := choose5From7()
-	for i, idx := range indices {
-		five := make([]Card, 5)
-		for j, k := range idx {
-			five[j] = cards[k]
-		}
-		h := evaluate5(five)
-		if h.Rank == StraightFlushRank {
-			t.Logf("Combo %d indices %v gives Straight Flush value=%d", i, idx, h.Value)
-		}
-	}
-	best, _ := EvaluateBestHand(cards)
-	t.Logf("Best hand rank=%d value=%d", best.Rank, best.Value)
-}
-
 	}
 }
 

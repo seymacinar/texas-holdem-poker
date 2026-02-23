@@ -119,6 +119,8 @@ Run tests:
 go test ./internal/poker/...
 ```
 
+**Test verification:** See [docs/Hand_Comparison_Test_Results.md](docs/Hand_Comparison_Test_Results.md) for proof that hand evaluation and comparison match the professor-provided Excel test cases.
+
 ### Frontend
 
 ```bash
